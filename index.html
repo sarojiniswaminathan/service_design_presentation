@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nivritti · Har Kadam, Aapke Saang</title>
   <meta name="description" content="Nivritti: a service design presentation on the retirement pension journey.">
+  <link rel="icon" href="assets/logo/nivritti-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%231B367B%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%225%22 fill=%22%23F28C28%22/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -16,27 +16,19 @@
 
     <!-- Title -->
     <section class="layer" id="layer-title">
-      <div class="title-wrap">
-        <p class="kicker" id="t-kicker"></p>
-        <h1 id="t-name"></h1>
-        <p class="deva" id="t-deva"></p>
-        <p class="tagline" id="t-tag"></p>
-      </div>
-      <div class="river" aria-hidden="true">
-        <svg viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0,140 C200,60 380,190 600,120 S1000,40 1200,110"/></svg>
-      </div>
+      <img class="title-logo" id="t-logo" alt="Nivritti — Har Kadam, Aapke Saang">
     </section>
 
-    <!-- Section card / why-pension numbers -->
+    <!-- Context numbers / section intro -->
     <section class="layer" id="layer-card">
       <div class="card-wrap">
         <p class="kicker" id="c-kicker"></p>
         <div class="card-body" id="c-body"></div>
-        <p class="card-label" id="c-label"></p>
+        <p class="card-source" id="c-source"></p>
       </div>
     </section>
 
-    <!-- Audit -->
+    <!-- Website audit -->
     <section class="layer" id="layer-audit">
       <header class="audit-head">
         <p class="kicker" id="a-stage"></p>
@@ -45,20 +37,48 @@
       <div class="audit-stage" id="audit-stage"></div>
     </section>
 
-    <!-- Research board -->
+    <!-- Service map -->
     <section class="layer" id="layer-board">
       <canvas id="board-canvas"></canvas>
-      <div class="board-banner" id="board-banner"></div>
-      <div class="bubble" id="bubble">
-        <svg class="bubble-tail" id="bubble-tail" aria-hidden="true"><path/></svg>
-        <p class="kicker" id="b-kicker"></p>
-        <h3 id="b-title"></h3>
-        <ol class="film" id="b-film"></ol>
+      <div class="board-label" id="board-label"></div>
+      <div class="stage-chip" id="stage-chip"></div>
+
+      <div class="scrim" id="scrim"></div>
+
+      <!-- Issue explainer -->
+      <div class="panel explain" id="explain">
+        <div class="sticky" id="x-sticky"></div>
+        <div class="explain-text">
+          <span class="tag" id="x-tag"></span>
+          <h2 id="x-title"></h2>
+          <p id="x-why"></p>
+          <p class="stage" id="x-stage"></p>
+        </div>
       </div>
-      <div class="closing" id="closing">
-        <p class="kicker" id="cl-name"></p>
-        <h2 id="cl-line"></h2>
+
+      <!-- Fix card -->
+      <div class="panel fixes" id="fixes">
+        <span class="tag" id="f-tag"></span>
+        <h2 id="f-title"></h2>
+        <ul id="f-rows"></ul>
       </div>
+
+      <!-- Film card -->
+      <div class="panel film-card" id="film-card">
+        <p class="kicker" id="fm-kicker"></p>
+        <h2 id="fm-title"></h2>
+        <ol class="film" id="film-list"></ol>
+      </div>
+
+      <!-- Closing -->
+      <div class="closing" id="closing"><img id="cl-logo" alt="Nivritti — Har Kadam, Aapke Saang"></div>
+
+      <!-- Buckets -->
+      <div class="buckets" id="buckets">
+        <div class="summary-head" id="summary-head"><p class="kicker"></p><h2></h2></div>
+        <div class="bucket-row" id="bucket-row"></div>
+      </div>
+      <div class="flyer-layer" id="flyers"></div>
     </section>
 
   </main>
