@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nivritti · Har Kadam, Aapke Saang</title>
+  <meta name="description" content="Nivritti: a service design presentation on the retirement pension journey.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%231B367B%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%225%22 fill=%22%23F28C28%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="deck" aria-live="polite">
+
+    <!-- Title -->
+    <section class="layer" id="layer-title">
+      <div class="title-wrap">
+        <p class="kicker" id="t-kicker"></p>
+        <h1 id="t-name"></h1>
+        <p class="deva" id="t-deva"></p>
+        <p class="tagline" id="t-tag"></p>
+      </div>
+      <div class="river" aria-hidden="true">
+        <svg viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0,140 C200,60 380,190 600,120 S1000,40 1200,110"/></svg>
+      </div>
+    </section>
+
+    <!-- Section card / why-pension numbers -->
+    <section class="layer" id="layer-card">
+      <div class="card-wrap">
+        <p class="kicker" id="c-kicker"></p>
+        <div class="card-body" id="c-body"></div>
+        <p class="card-label" id="c-label"></p>
+      </div>
+    </section>
+
+    <!-- Audit -->
+    <section class="layer" id="layer-audit">
+      <header class="audit-head">
+        <p class="kicker" id="a-stage"></p>
+        <h2 id="a-name"></h2>
+      </header>
+      <div class="audit-stage" id="audit-stage"></div>
+    </section>
+
+    <!-- Research board -->
+    <section class="layer" id="layer-board">
+      <canvas id="board-canvas"></canvas>
+      <div class="board-banner" id="board-banner"></div>
+      <div class="bubble" id="bubble">
+        <svg class="bubble-tail" id="bubble-tail" aria-hidden="true"><path/></svg>
+        <p class="kicker" id="b-kicker"></p>
+        <h3 id="b-title"></h3>
+        <ol class="film" id="b-film"></ol>
+      </div>
+      <div class="closing" id="closing">
+        <p class="kicker" id="cl-name"></p>
+        <h2 id="cl-line"></h2>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <div class="counter" id="counter" aria-hidden="true"></div>
+  <div class="hint" id="hint">Scroll to begin <span>↓</span></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
