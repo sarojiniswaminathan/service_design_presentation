@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -141,8 +140,9 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.01em; }
 
 /* journey */
 .phases { display: grid; grid-template-columns: repeat(9, 1fr); gap: 10px; margin-top: 5vh; }
-.phase { border-radius: 14px; padding: 14px 12px 16px; color: #fff; min-height: 13vh; display: flex; flex-direction: column; justify-content: space-between; opacity: .45; }
-.phase.low { opacity: 1; box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--red); }
+.phase { border-radius: 14px; padding: 14px 12px 16px; color: #fff; min-height: 13vh; display: flex; flex-direction: column; justify-content: space-between; opacity: .45; transition: opacity .4s var(--ease), box-shadow .4s var(--ease); }
+.phase.low { opacity: 1; box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--red); animation: phasepop .55s var(--ease-out); }
+@keyframes phasepop { 0% { transform: scale(1); } 45% { transform: scale(1.12); } 100% { transform: scale(1); } }
 .phase b { font-size: clamp(22px, 2.4vw, 38px); }
 .phase span { font-size: clamp(12px, 1vw, 15px); font-weight: 600; line-height: 1.2; }
 
@@ -318,6 +318,16 @@ body.film-full .progress, body.film-full .counter, body.film-full .board-label {
 .st.is-low { background: var(--pc); box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--red); }
 .st.is-low b, .st.is-low span { color: #fff; }
 
+/* journey: A, B, C (then E) lift off the map into the row of all nine phases */
+.gather { position: absolute; inset: 0; z-index: 5; pointer-events: none; display: none; }
+.gather.on { display: block; }
+.gcard { position: absolute; border-radius: 16px; color: #fff; padding: 16px 14px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;
+  opacity: .3; filter: saturate(.5); transform: none; transition: opacity .6s var(--ease), filter .6s var(--ease), transform .6s var(--ease-out), box-shadow .6s var(--ease); }
+.gcard.lit { opacity: 1; filter: none; transform: translateY(-10px); box-shadow: 0 26px 50px -22px rgba(27,35,64,.5); }
+.gcard > * { opacity: .9; }
+.gcard b { font-size: clamp(30px, 3.4vw, 58px); line-height: 1; }
+.gcard span { margin-top: .4em; font-size: clamp(12px, 1.05vw, 17px); font-weight: 700; line-height: 1.2; }
+
 </style>
 </head>
 <body>
@@ -338,6 +348,9 @@ body.film-full .progress, body.film-full .counter, body.film-full .board-label {
       <div class="board-label" id="board-label"></div>
       <div class="stage-chip" id="stage-chip"></div>
       <div class="bp-title" id="bp-title"><h1></h1><p></p></div>
+
+      <!-- journey phase boxes that lift off the map -->
+      <div class="gather" id="gather"></div>
 
       <!-- generic pop-up -->
       <div class="pop" id="pop"></div>
@@ -396,6 +409,15 @@ window.DECK = {
   /* ---------- WHY PENSIONS (context numbers) ---------- */
   why: [
     {
+      kicker: "So India chases the one job that comes with a pension",
+      parts: [
+        { n: "0.3%", cap: "of applications for central government jobs led to a hire (7.2 lakh of 22 crore, 2014–22)", accent: true },
+        { sep: "·" },
+        { n: "~4%", cap: "of all work in India is a government job" }
+      ],
+      source: "Government reply in Parliament (Deccan Herald) · Business Today, citing economist Santosh Mehrotra (2024)"
+    },
+    {
       kicker: "India is ageing",
       parts: [
         { n: "8.6%", cap: "of Indians were 60+ in 2011" },
@@ -406,15 +428,7 @@ window.DECK = {
       ],
       source: "Census 2011 · India Ageing Report 2023 (UNFPA, IIPS) · Youth in India 2022 (MoSPI)"
     },
-    {
-      kicker: "So India chases the one job that comes with a pension",
-      parts: [
-        { n: "0.3%", cap: "of applications for central government jobs led to a hire (7.2 lakh of 22 crore, 2014–22)", accent: true },
-        { sep: "·" },
-        { n: "~4%", cap: "of all work in India is a government job" }
-      ],
-      source: "Government reply in Parliament (Deccan Herald) · Business Today, citing economist Santosh Mehrotra (2024)"
-    }
+
   ],
 
   /* ---------- THE BOARD: image tiles (coarse first, sharp last) ---------- */
@@ -489,27 +503,27 @@ window.DECK = {
         ["D", "Living on it", "#3A9B4A"], ["E", "Life certificate", "#E5402E"], ["F", "Getting help", "#2BB3A8"],
         ["G", "Growing older", "#6B6F7B"], ["H", "After a death", "#E8A820"], ["I", "Closing", "#B4237B"]
       ],
-      low: ["A", "B", "C", "E"], line: "Where it hurts most: planning, retiring, the first payments and the life certificate." },
+      low: ["A", "B", "C", "E"], lowSteps: [["A", "B", "C"], ["E"]], line: "Where it hurts most: planning, retiring, the first payments and the life certificate." },
 
     /* phase deep dive: zoom on the phase, then on its lowest point of the "How they feel today" curve */
     phaseDives: [
-      { phase: "A", name: "Working life & planning", color: "#8B5CF6", time: "Career → 6 months before",
+      { phase: "A", bar: [8001, 4544, 285, 17], name: "Working life & planning", color: "#8B5CF6", time: "Career → 6 months before",
         stages: [["A1", "Choosing a scheme", 1], ["A2", "Keeping the service record", 1], ["A3", "Knowing what to expect", 1], ["A4", "Getting records right", 2]], rect: [8000, 4544, 290, 500], low: [8253, 4849],
         stage: "A4 · Getting records right", issue: "Mismatches in name, dates and records only surface at claim time",
         improve: "One mismatch checklist, fixed at one desk, years before retirement",
         quote: "Found a wrong date of joining in his service record; fixing it took three weeks.", by: "P6" },
-      { phase: "B", name: "Retiring", color: "#38A3F1", time: "6 months before → last day",
+      { phase: "B", bar: [8313, 4544, 722, 17], name: "Retiring", color: "#38A3F1", time: "6 months before → last day",
         stages: [["B1", "Giving notice", 1], ["B2", "Filling the forms", 1], ["B3", "Service check", 2], ["B4", "No-dues", 2], ["B5", "Verification", 1],
                  ["B6", "One-time choices", 2], ["B7", "File sent", 1], ["B8", "Waiting & chasing", 3], ["B9", "Pension order", 0], ["B10", "Last working day", 1]], rect: [8313, 4544, 721, 500], low: [8858, 4877],
         stage: "B8 · Waiting & chasing", issue: "No status on the file; progress depends on goodwill",
         improve: "A status tracker with a named owner",
         quote: "A file can get stuck with someone who is sitting on the paper.", by: "P1" },
-      { phase: "C", name: "First payments", color: "#F5821F", time: "First 3 months",
+      { phase: "C", bar: [9063, 4544, 360, 17], name: "First payments", color: "#F5821F", time: "First 3 months",
         stages: [["C1", "Lump sums", 1], ["C2", "Setting up at the bank", 1], ["C3", "First pension", 2], ["C4", "Making sense of the slip", 2], ["C5", "Using the money", 2]], rect: [9062, 4544, 360, 500], low: [9242, 4849],
         stage: "C3 · First pension", issue: "An income gap after the last salary; delays are paid later as arrears",
         improve: "First pension on time, with the date told ahead",
         quote: "I had difficulty receiving my pension within the first two months after retirement.", by: "P3" },
-      { phase: "E", name: "Yearly life certificate", color: "#E5402E", time: "Every year",
+      { phase: "E", bar: [9833, 4544, 430, 17], name: "Yearly life certificate", color: "#E5402E", time: "Every year",
         stages: [["E1", "Reminder & due date", 2], ["E2", "Choosing how to give it", 2], ["E3", "Getting there", 3], ["E4", "Biometrics", 3], ["E5", "Certificate submitted", 2], ["E6", "Acknowledgement", 3]], rect: [9832, 4544, 433, 500], low: [10084, 4877],
         stage: "E4 · Biometrics", issue: "Fingerprint and face devices fail, and a mismatch means no certificate",
         improve: "Several ways to verify, at one counter",
@@ -645,7 +659,7 @@ window.DECK = {
   B("personas");
   (D.people.detail || D.people.personas.map((_, k) => k)).forEach((k) => B("persona", { k }));
   B("journey");
-  B("journeyPop");
+  B("gather", { h: 1 });   // row of all nine phases: A, B, C light up, then E a second later
   D.people.phaseDives.forEach((_, k) => B("phase", { k }));   // curve + stages only; the text slide (phaseLow) is switched off
   B("current");
   B("touchSection");
@@ -821,8 +835,7 @@ window.DECK = {
       case "insight": return fitIn(D.research.insights[step.k].rect, AREA(), .8);
       case "personas": return fitIn(D.people.overview.rect, AREA());
       case "persona": return fitIn(D.people.personas[step.k].rect, AREA(), .94);
-      case "journey": case "journeyPop": return fitIn(D.people.journey.rect, AREA(), .96);
-      case "phase": return fitIn(D.people.phaseDives[step.k].rect, AREA(), .92);
+      case "journey": case "journeyPop": case "gather": case "phase": return fitIn(D.people.journey.rect, AREA(), .96);
       case "phaseLow": return fitIn(around(D.people.phaseDives[step.k].low, 560, 340), AREA(), 1);
       case "current": case "summary": case "problem": case "video": return fitIn(D.board.current.rect, AREA_BP(), .94);
       case "touch": case "touchSection": case "elderly":
@@ -951,7 +964,7 @@ window.DECK = {
     if (v === "journeyPop") {
       const j = D.people.journey;
       return `<p class="kicker">Generalised journey map</p><h2>${esc(j.title)}</h2>` +
-        `<div class="phases">${j.phases.map(([l, n, c]) => `<div class="phase${j.low.includes(l) ? " low" : ""}" style="background:${c}"><b>${l}</b><span>${esc(n)}</span></div>`).join("")}</div>` +
+        `<div class="phases">${j.phases.map(([l, n, c]) => `<div class="phase" data-l="${l}" style="background:${c}"><b>${l}</b><span>${esc(n)}</span></div>`).join("")}</div>` +
         `<p class="line">${esc(j.line)}</p>`;
     }
     if (v === "phase") {
@@ -1004,13 +1017,29 @@ window.DECK = {
     return "";
   }
   let popKey = "";
+  function journeyLow(step) {   // which phase boxes are popped at this beat
+    const j = D.people.journey, beats = j.lowSteps || [j.low];
+    return beats.slice(0, (step.h || 0) + 1).flat();
+  }
+  function markPhases(step, delay) {
+    const on = journeyLow(step);
+    pop.querySelectorAll(".phase").forEach((el) => {
+      const hit = on.includes(el.dataset.l);
+      if (hit && !el.classList.contains("low")) setTimeout(() => el.classList.add("low"), delay);
+      if (!hit) el.classList.remove("low");
+    });
+  }
   function showPop(step) {
+    if (step.view === "journeyPop" && pop.classList.contains("on") && pop.querySelector(".phases")) {
+      popKey = JSON.stringify(step); markPhases(step, 0); return;   // same slide, just pop the next boxes
+    }
     const html = popHTML(step), key = JSON.stringify(step);
     pop.classList.toggle("short", step.view === "explain");
     if (popKey === key && pop.classList.contains("on")) return;
-    const swapInPlace = pop.classList.contains("on") && ["touchSection", "elderly", "explain"].includes(step.view);
+    const swapInPlace = pop.classList.contains("on") && ["phase", "touchSection", "elderly", "explain"].includes(step.view);
     popKey = key; pop.innerHTML = html;
     if (!swapInPlace) { pop.classList.remove("on"); void pop.offsetWidth; pop.classList.add("on"); }
+    if (step.view === "journeyPop") markPhases(step, 700);
   }
   function hidePop() { pop.classList.remove("on"); popKey = ""; }
 
@@ -1075,6 +1104,63 @@ window.DECK = {
     film.play().catch(() => { film.muted = true; soundBtn.classList.add("show"); film.play().catch(() => {}); });
   }
 
+  /* ---------- Journey boxes: lift off the map into the row of nine phases, open into the slide ---------- */
+  const gather = $("gather");
+  const GATHER_BEATS = [["A", "B", "C"], ["E"]];
+  const litFor = (h) => GATHER_BEATS.slice(0, h + 1).flat();
+  function gatherTargets() {
+    const n = D.people.journey.phases.length, gap = Math.min(VW * .01, 14);
+    const total = Math.min(VW * .9, 1500), w = (total - (n - 1) * gap) / n, h = Math.min(VH * .28, 240);
+    return D.people.journey.phases.map((_, k) => ({ left: (VW - total) / 2 + k * (w + gap), top: VH / 2 - h / 2, width: w, height: h }));
+  }
+  const px = (r) => ({ left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+  const diveByLetter = (l) => D.people.phaseDives.find((d) => d.phase === l);
+  function flyIn(el, letter, t, delay) {
+    const d = diveByLetter(letter);
+    if (!d || reduceMotion) { el.classList.add("lit", "text-on"); return; }
+    const [x, y, w, h] = d.bar, [sx, sy] = w2s(x, y);
+    const from = { left: sx, top: sy, width: w * cam.s, height: Math.max(h * cam.s, 6) };
+    const lift = { left: from.left - 4, top: from.top - 14, width: from.width + 8, height: from.height + 10 };
+    el.classList.add("lit"); el.classList.remove("text-on");
+    el.animate([
+      { ...px(from), borderRadius: "4px", opacity: 1 },
+      { ...px(lift), borderRadius: "6px", opacity: 1, offset: .25 },
+      { ...px(t), borderRadius: "16px", opacity: 1 }
+    ], { duration: 1300, delay, easing: "cubic-bezier(.6,0,.2,1)", fill: "backwards" });
+    setTimeout(() => { if (gather.contains(el)) el.classList.add("text-on"); }, delay + 1150);
+  }
+  function buildRow(lit) {
+    const targets = gatherTargets();
+    gather.innerHTML = D.people.journey.phases.map(([l, n, c]) =>
+      `<div class="gcard${lit.includes(l) ? " lit text-on" : ""}" data-l="${l}" style="background:${c}"><b>${esc(l)}</b><span>${esc(n)}</span></div>`).join("");
+    gather.classList.add("on");
+    [...gather.children].forEach((el, k) => Object.assign(el.style, px(targets[k])));
+    return targets;
+  }
+  function showGather(step, prev, dir) {
+    const animate = dir > 0 && prev && prev.view === "journey" && !reduceMotion;
+    if (!animate) { buildRow(litFor(1)); return; }
+    buildRow([]);   // all nine phases fade in, none highlighted yet
+    [...gather.children].forEach((el, k) => el.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: .3, transform: "none" }],
+      { duration: 600, delay: k * 40, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }));
+    const light = (letters, at) => setTimeout(() => {
+      if (currentStep !== step) return;
+      letters.forEach((l) => { const el = gather.querySelector(`[data-l="${l}"]`); if (el) el.classList.add("lit", "text-on"); });
+    }, at);
+    light(GATHER_BEATS[0], 900);    // A, B, C
+    light(GATHER_BEATS[1], 1900);   // E, a second later
+  }
+  function hideGather() { gather.classList.remove("on"); gather.innerHTML = ""; }
+  function openFromGather(k, done) {
+    const el = gather.querySelector(`[data-l="${D.people.phaseDives[k].phase}"]`);
+    if (!el || reduceMotion) { hideGather(); done(); return; }
+    const pr = { left: VW * .06, top: VH * .46 - VH * .39, width: VW * .88, height: VH * .78 };
+    [...gather.children].forEach((c) => { if (c !== el) c.animate([{ opacity: getComputedStyle(c).opacity }, { opacity: 0, transform: "scale(.85)" }], { duration: 350, fill: "forwards" }); });
+    el.classList.remove("text-on");
+    el.animate([{ ...px(el.getBoundingClientRect()) }, { ...px(pr), borderRadius: "28px", backgroundColor: "#ffffff" }],
+      { duration: 650, easing: "cubic-bezier(.6,0,.2,1)", fill: "forwards" }).onfinish = () => { done(); setTimeout(hideGather, 120); };
+  }
+
   /* ------------------------------------------------------------
      10. Board step
      ------------------------------------------------------------ */
@@ -1090,7 +1176,7 @@ window.DECK = {
     $("board-label").textContent = labels[v] || ""; $("board-label").classList.toggle("on", !!labels[v]);
     const chip = $("stage-chip");
     const dv = (v === "phase" || v === "phaseLow") ? D.people.phaseDives[step.k] : null;
-    const chipText = v === "issue" ? D.issues[step.i].stage : v === "touch" ? D.touch.chip : (dv && v === "phase") ? `${dv.phase} · ${dv.name}` : "";
+    const chipText = v === "issue" ? D.issues[step.i].stage : v === "touch" ? D.touch.chip : "";
     chip.textContent = chipText; chip.classList.toggle("on", !!chipText);
 
     // blueprint title: big, then into the corner
@@ -1103,14 +1189,16 @@ window.DECK = {
     // pop-ups
     const popViews = ["insight", "personas", "persona", "journeyPop", "phase", "phaseLow", "touchSection", "elderly", "explain", "problem", "fix"];
     if (!popViews.includes(v)) hidePop();
+    const fromGather = v === "phase" && prev && prev.view === "gather" && dir > 0;
+    if (v !== "gather" && !fromGather) hideGather();
     $("audit-pop").classList.toggle("on", v === "audit");
     if (v === "audit") showAudit(step);
     $("closing").classList.toggle("on", v === "closing");
 
     // blur rules
-    const blurViews = ["insight", "personas", "persona", "journeyPop", "phase", "phaseLow", "touchSection", "elderly", "explain", "summary", "problem", "video", "fix", "closing"];
+    const blurViews = ["insight", "personas", "persona", "journeyPop", "gather", "phase", "phaseLow", "touchSection", "elderly", "explain", "summary", "problem", "video", "fix", "closing"];
     const blurNow = blurViews.includes(v);
-    if (v === "current") setBlur(true); else if (!blurNow || v === "phase" || v === "phaseLow") setBlur(false);
+    if (v === "current") setBlur(true); else if (!blurNow || v === "phaseLow") setBlur(false);
 
     // film
     const vw = $("video-wrap");
@@ -1135,12 +1223,23 @@ window.DECK = {
     else if (v === "touch") setRing(D.touch.at, true, 900);
     else if (v === "phaseLow") setRing(D.people.phaseDives[step.k].low, true, 600);
     else setRing(null, false);
-    if (v === "phase") setSpot(D.people.phaseDives[step.k].rect, true, 700); else setSpot(null, false);
+    setSpot(null, false);
 
     // what appears once the camera has arrived
     const arrive = () => {
-      if (v === "phaseLow" || v === "phase") {   // let the board register before the slide opens
-        setTimeout(() => { if (currentStep === step) { setBlur(true); showPop(step); $("stage-chip").classList.remove("on"); } }, reduceMotion ? 0 : (v === "phase" ? 900 : 1100));
+      if (v === "gather") {   // boxes lift off the full map, come together, then the map blurs
+        showGather(step, prev, dir);
+        setTimeout(() => { if (currentStep === step) setBlur(true); }, dir > 0 && prev && prev.view === "journey" ? 700 : 0);
+        return;
+      }
+      if (v === "phase") {
+        setBlur(true);
+        if (fromGather) openFromGather(step.k, () => { if (currentStep === step) showPop(step); });
+        else showPop(step);   // next phase: content swaps in place
+        return;
+      }
+      if (v === "phaseLow") {
+        setTimeout(() => { if (currentStep === step) { setBlur(true); showPop(step); } }, reduceMotion ? 0 : 1100);
         return;
       }
       if (blurNow) setBlur(true);
