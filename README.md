@@ -1,45 +1,31 @@
 # Nivritti · Har Kadam, Aapke Saang
 
-A scroll-driven zoom presentation for the Nivritti service design project. It's plain HTML, CSS and JS, with no build step. The talk is planned for 8 minutes.
+Scroll-driven presentation for the Nivritti service design project (8 minutes, 47 steps).
 
-## Flow (65 steps)
-1. **Logo**
-2. **Context numbers**: three slides, each number with a caption and source
-3. **The service today**: SBI Pension Funds website audit, with circles popping in one at a time
-4. **Service map**
-   - Full research board, then the current service blueprint, with three empty buckets: Accessibility · Communication · Transparency
-   - For each of 9 friction points: zoom in on the blue sticky on the blueprint, then an explainer card, then the sticky flies into its bucket
-   - All three buckets filled
-   - Ideal blueprint, with one "How Nivritti fixes it" card per bucket
-   - Prototype film shot list (from `data/film-assets.csv`)
-   - Closing logo
-
-## Controls
-| Action | Input |
+## What's in this repo
+| Path | What it is |
 |---|---|
-| Next | scroll down · ↓ · → · Space · Enter · PageDown (clickers work) |
-| Back | scroll up · ↑ · ← · PageUp |
-| Jump | add `#42` to the URL to open step 42 |
-| Fullscreen | `F` |
+| `index.html` | The page |
+| `css/style.css` | All styles |
+| `js/data.js` | **All content**: text, numbers, quotes, issues, zoom positions |
+| `js/app.js` | The engine (camera, pop-ups, buckets, film) |
+| `assets/board/` | The FigJam board: `board.jpg` (base) + sharp tiles for zoom-ins |
+| `assets/logo/` | Nivritti logo and icon |
+| `assets/fonts/` | Montserrat + Atkinson Hyperlegible (bundled, no internet needed) |
+| `assets/screens/` | Website screenshots (kept for reference) |
+| `data/service-design-board.csv` | FigJam sticky export: source of every quote and P-tag |
+| `nivritti-film.mp4` | The prototype film |
+| `standalone/index.html` | Backup: the whole deck in one file (uses the film in the folder above) |
+
+## Present
+- **Next:** scroll down, ↓, →, Space, Enter or a clicker
+- **Back:** scroll up, ↑, ←
+- **Fullscreen:** F
+- **Jump to a step:** add `#20` to the URL
 
 ## Host on GitHub Pages
-1. Create a new repository on GitHub (e.g. `nivritti`).
-2. Upload everything in this folder (keep the folder structure), or:
-   ```bash
-   git init && git add . && git commit -m "Nivritti presentation"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/nivritti.git
-   git push -u origin main
-   ```
-3. In the repo, go to **Settings → Pages**, choose **Deploy from a branch**, set it to **main / (root)**, then Save.
-4. After about a minute it's live at `https://<your-username>.github.io/nivritti/`.
+1. Upload everything, keeping the folder structure. GitHub Desktop, or dragging the whole unzipped folder's contents into "Upload files" in Chrome, both keep the folders.
+2. Settings → Pages → Deploy from a branch → `main` / `(root)` → Save.
+3. Live in about a minute at `https://<username>.github.io/<repo>/`.
 
-To preview locally, run `python3 -m http.server` in this folder and open http://localhost:8000.
-
-## Editing (everything is in `js/data.js`)
-- `why`: the context numbers. Each number has a `cap` (caption), and each slide has a `source`.
-- `issues`: the friction points. `bucket`, `at` (sticky position on the full board), `sticky` (the board wording), `title`, `why` (the explainer line) and `fix` (what Nivritti changes). Keep it to 3–4 per bucket.
-- `buckets`: names and colours, taken from the logo.
-- `audit`: the website screenshots and their circles.
-
-`at` coordinates are pixels on the full FigJam export `Service_Design.jpg` (32768 × 24612). The board is shipped as image tiles in `assets/board/`: a low-res overview, plus full-resolution strips of the current and ideal blueprints. That keeps the page light while zooms stay sharp. If you zoom into a part of the board that isn't in a high-res tile, export that area and add it to `board.tiles`.
+To preview locally: `python3 -m http.server` in this folder, then open http://localhost:8000.
